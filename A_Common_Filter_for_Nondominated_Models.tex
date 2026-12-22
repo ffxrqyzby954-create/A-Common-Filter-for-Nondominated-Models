@@ -1,0 +1,248 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\newcommand{\Prob}{\mathcal P}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\Ex}{\mathsf X}
+\newcommand{\Ey}{\mathsf Y}
+\hypersetup{pdfauthor={Zhouding Liu},pdftitle={A Common Filter for Nondominated Models}}
+\title{A Common Filter for Nondominated Models}
+\author{Zhouding Liu}
+\date{December 22, 2026. Preliminary Research Draft --- Version 1.0}
+\subjclass[2020]{Primary 62B05, 60G35. Secondary 60G44, 91G15}
+\keywords{Nondominated experiment, pairwise sufficiency, filtering, conditional pricing, stopping time}
+\begin{document}
+\begin{abstract}
+We ask when one observation rule gives the exact posterior under every model in an experiment. For a weakly compact convex family of joint laws it suffices to compare each pair of posteriors on the common part of the observation laws. More generally one tests pairs of mixtures on a compact exhaustion. We construct a single sequence of continuous kernels with finite range of possible states converging weakly almost surely under each model. A disagreement between two mixtures gives a positive lower bound on the worst pricing error. On continuous observation paths, tests at countably many dates yield a common measure-valued process valid at every stopping time of the right-limit observation filtration.
+\end{abstract}
+\maketitle
+
+\section{Common conditional prices}
+
+Suppose a dealer observes prices $Y$ and must quote conditional values for claims on a hidden state $X$. Every model specifies the joint law of $(X,Y)$. An observation may identify the model, or it may leave many possible models whose conditional prices agree. We ask for a single measurable rule that recovers these prices under each model. Even mutually singular observation laws can fail this requirement.
+
+This is one interpretation of the filtering question D43 in \cite{survey}. Penalty-based filters \cite{cohen} quantify uncertainty remaining after observation. Here the criterion is exactness under every prior. In statistical language the observation must be sufficient for the joint experiment. The distinction between pairwise and ordinary sufficiency has a long history \cite{ram,sep}. Orthogonality of families of measures and simultaneous recovery of a parameter are closely related \cite{mpw}. We use those results to describe the limits of the criterion below. Our construction proceeds from finitely many linear calibration inequalities to almost sure recovery by \emph{continuous} rules. It works for arbitrary Polish state and observation spaces and requires no dominating observation measure.
+
+Let $\Ex,\Ey$ be nonempty Polish spaces. Give all spaces $\Prob(S)$ of probability measures the weak topology. Write $X,Y$ for the coordinates, $P_Y$ for the observation marginal of $P$, and $K_P$ for any regular conditional law of $X$ given $Y$ under $P$. For finite measures $\alpha,\beta$, their meet $\alpha\wedge\beta$ has density equal to the minimum of their densities relative to $\alpha+\beta$.
+
+\begin{definition}
+A common filter for $\calA\subset\Prob(\Ex\times\Ey)$ is a Borel map $K:\Ey\to\Prob(\Ex)$ with $K=K_P$ $P_Y$-almost surely for every $P\in\calA$. A pair $P,Q$ is compatible if
+\begin{equation}\label{pair}
+ K_P=K_Q\qquad (P_Y\wedge Q_Y)\text{-almost everywhere}.
+\end{equation}
+Both properties are independent of the chosen versions.
+\end{definition}
+
+\begin{theorem}\label{main}
+Let $\calA=\bigcup_{m\ge1}\calK_m$ with $\calK_m$ increasing, nonempty and weakly compact. Put $H_m=\overline{\conv}(\calK_m)$ in the weak topology. The following conditions are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item A common filter exists.
+\item For each $m$, all pairs of laws in $H_m$ are compatible.
+\item There are continuous $L_n:\Ey\to\Prob(\Ex)$ and finite sets $F_n\subset\Ex$ such that $L_n(y)(F_n)=1$ for all $y$ and
+\[
+ L_n(y)\ \longrightarrow\ K_P(y)\quad\text{weakly for }P_Y\text{-almost every }y,\qquad P\in\calA.
+\]
+\end{enumerate}
+In particular, for a weakly compact convex experiment it suffices to test pairs in the experiment itself.
+\end{theorem}
+
+The approximating kernels do not depend on $P$. Convergence in (iii) need not be uniform in $P$, even in mean. The order of quantifiers will be important in the proof.
+
+\begin{proposition}\label{gap}
+If \textup{(ii)} fails, some $m$, $P,Q\in H_m$ and $f\in C_b(\Ex;[0,1])$ give a strictly positive lower bound, valid for every Borel price $g:\Ey\to[0,1]$,
+\begin{equation}\label{regret}
+ \sup_{R\in\calK_m}\E_R[(g(Y)-K_R f(Y))^2]
+ \ \ge\ \frac14\int (K_P f-K_Q f)^2\dd(P_Y\wedge Q_Y)>0.
+\end{equation}
+Here $K_R f(y)=\int f(x)K_R(y,\dd x)$.
+\end{proposition}
+
+\begin{proof}
+Each $H_m$ is the set of barycentres of probabilities on $\calK_m$, since the barycentre map is continuous, its domain compact and finite mixtures dense in its image. For $P$ with representing measure $\pi$, the squared error under $P$ on the left of \eqref{regret} with $R=P$ equals
+\[
+ \sup_{h\in C_b(\Ey)}
+ \E_P[2h(Y)(g(Y)-f(X))-h(Y)^2].
+\]
+This follows by density in $L^2(P_Y)$. For any fixed $h$ the expression is the $\pi$-average of the corresponding expressions under $R\in\calK_m$ and is bounded by the left side of \eqref{regret}. Apply this to $P$ and $Q$, average, restrict the integrals to the meet and minimize pointwise in $g$. A countable determining family of continuous functions gives a witness $f$ whenever \eqref{pair} fails.
+\end{proof}
+\section{From calibration to simultaneous almost sure convergence}
+
+\begin{lemma}\label{cal}
+Assume condition \textup{(ii)}. Fix $m$, $f\in C_b(\Ex;[0,1])$, finitely many tests $h_1,\ldots,h_k\in C_b(\Ey)$ and $\eps>0$. Some continuous $g:\Ey\to[0,1]$ satisfies
+\begin{equation}\label{calib}
+ \sup_{P\in H_m}\max_{1\le i\le k}
+ |\E_P[(f(X)-g(Y))h_i(Y)]|\le\eps.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the finite set $D=\{\pm h_1,\ldots,\pm h_k\}$ with the discrete topology. On the compact convex set of probabilities $\lambda$ on $H_m\times D$ and the convex set of candidate $g$ with the sup norm, consider
+\[
+ B(\lambda,g)=\int\E_P[(f(X)-g(Y))h(Y)]\,\lambda(\dd P,\dd h).
+\]
+The functional is separately continuous and affine. For fixed $\lambda$, replace the conditional distribution of $P$ at each test of positive mass by its barycentre $Q_h\in H_m$. The finitely many $Q_h$ have a common conditional mean. Indeed, take densities of their observation marginals with respect to the sum of these marginals. At each point use $K_{Q_h}f$ for the first positive density. On the overlap of two positive densities, \eqref{pair} ensures agreement almost everywhere for the sum measure. The resulting Borel function makes all the conditional residuals zero. Approximation in $L^1$ of the sum measure by continuous functions clipped to $[0,1]$ shows $\inf_g B(\lambda,g)\le0$. Sion's theorem \cite{sion} now gives $\inf_g\sup_\lambda B(\lambda,g)\le0$. Point masses in the outer test give \eqref{calib}.
+\end{proof}
+
+\begin{lemma}\label{recover}
+Under \textup{(ii)}, each $f\in C_b(\Ex;[0,1])$ admits a sequence of continuous $p_N:\Ey\to[0,1]$ with $p_N(Y)\to K_P f(Y)$ $P$-almost surely for every $P\in\calA$.
+\end{lemma}
+
+\begin{proof}
+Take continuous $q_n:\Ey\to[0,1]$ listing a countable separating family, with each member repeated infinitely often. Truncated distances to a countable dense set suffice. Write $b_1(u)=u$ and $b_0(u)=1-u$.
+
+Construct continuous $g_n:\Ey\to[0,1]$ recursively. Given $g_1,\ldots,g_{n-1}$, use Lemma~\ref{cal} at $m=n$ with tolerance $2^{-n}4^{1-n}$ and the $4^{n-1}$ tests
+\begin{equation}\label{history}
+ \prod_{j<n} b_{a_j}(g_j(y))\,b_{c_j}(q_j(y)),
+ \qquad (a_j,c_j)\in\{0,1\}^2.
+\end{equation}
+At $n=1$ the sole test is the constant one. Set $p_N=N^{-1}\sum_{n\le N}g_n$. This completes the deterministic construction.
+
+To verify convergence, fix $P\in\calK_m$. Enlarge its probability space by independent uniform random variables to draw bits $(A_j,C_j)$, all independent conditional on $(X,Y)$, with success probabilities $g_j(Y)$ and $q_j(Y)$ respectively. Let $\calH_n$ denote the information in the first $n$ pairs and $\calH_\infty=\bigvee_n\calH_n$. The tests in \eqref{history} are exactly the conditional probabilities of the histories in $\calH_{n-1}$. Summing the absolute errors over those histories gives
+\[
+ \E\left|\E[A_n-f(X)\mid\calH_{n-1}]\right|\le 2^{-n},
+ \qquad n\ge m .
+\]
+Thus the inner residuals tend to zero almost surely. On the subsequence repeating any fixed probe $q$, the average of its $C_j$ converges to $q(Y)$ by the conditional strong law. Up to completion, $Y$ is therefore $\calH_\infty$-measurable, since the countable separating map on a Polish space has a Borel inverse on its image. Conditional independence of $X$ and the bits given $Y$ and upward martingale convergence yield
+\[
+ \E[A_n\mid\calH_{n-1}]\longrightarrow
+ \E[f(X)\mid\calH_\infty]=K_P f(Y)
+ \quad\text{almost surely}.
+\]
+The averages of $A_n-\E[A_n\mid\calH_{n-1}]$ tend to zero by the strong law for bounded martingale differences. The averages of $A_n-g_n(Y)$ also tend to zero, by using the larger filtration containing $(X,Y)$ at time zero. Both laws follow by summing the differences divided by $n$ in $L^2$ and applying Kronecker's lemma. Subtraction proves the assertion for the original observation marginal. All auxiliary randomness has disappeared.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For \textup{(i)}$\Rightarrow$\textup{(ii)}, integrate the common disintegration identity against each mixing law on $\calK_m$. The integrands are Borel, and the same kernel works for every barycentre. To see \textup{(iii)}$\Rightarrow$\textup{(i)}, take the weak limit where it exists and any fixed probability elsewhere. This is Borel because $\Prob(\Ex)$ is Polish.
+
+Assume \textup{(ii)}. Choose a countable convergence-determining family $(f_i)$ in $C_b(\Ex;[0,1])$. For example, take finite maxima of functions $(1-kd(x,x_j))^+$ for dense $x_j$ and positive integers $k$. Indicators of open sets are increasing limits of such maxima with positive sets contained in the given open set, with zero also allowed. The portmanteau theorem gives the assertion. For each $i$ obtain $p_{i,n}$ from Lemma~\ref{recover}. Let $(\mu_j)$ be a weakly dense sequence of finitely supported probabilities. Define
+\[
+ d_{n,j}(y)=\sum_{i=1}^n2^{-i}|p_{i,n}(y)-\mu_j f_i|,
+ \qquad
+ L_n(y)=\frac{\sum_{j=1}^n e^{-n d_{n,j}(y)}\mu_j}
+ {\sum_{j=1}^n e^{-n d_{n,j}(y)}} .
+\]
+These continuous kernels use only the union of the first $n$ supports. For fixed $P$, work at a point $y$ where every coordinate converges and write $\nu=K_P(y)$. Then
+\[
+ \min_{j\le n}d_{n,j}(y)\longrightarrow0,
+\]
+by first approximating $\nu$ with a fixed $\mu_j$ on a finite prefix and then bounding the tail. The normalized weight of indices whose distance exceeds the minimum by $\delta>0$ is at most $n e^{-n\delta}$. Hence the weighted mean distance tends to zero, so $L_n(y) f_i\to\nu f_i$ for each $i$. This proves \textup{(iii)}.
+\end{proof}
+\section{Observation histories and stopping times}
+
+Let the hidden coordinate $X$ take values in $\Ex$, possibly a whole trajectory. Let $Y$ take values in $\Ey=C([0,T],\R^d)$, $T>0$, with the uniform norm. Write $Y^t(s)=Y(s\wedge t)$ and $\calF_t^0=\sigma(Y^t)$. For a family $\calA$ as in Theorem~\ref{main}, let
+\[
+ H_m(t)=\{\Law_P(X,Y^t):P\in H_m\}.
+\]
+This is precisely the closed convex hull of the corresponding stopped laws from $\calK_m$, by continuity and compactness. Compatibility at $t$ means \eqref{pair} within each $H_m(t)$. Let $\mathcal N$ consist of subsets of terminal observation events null under every model, and define
+\[
+ \calF_t=\bigcap_{t<s\le T}(\calF_s^0\vee\mathcal N)
+ \quad(t<T),\qquad \calF_T=\calF_T^0\vee\mathcal N .
+\]
+All probabilities are extended to the indicated null sets.
+
+\begin{theorem}\label{dyn}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Compatibility at every deterministic time is necessary and sufficient for a single Borel rule $k(t,Y^t)$ giving the conditional law of $X$ given $\calF_t^0$ under every model at every deterministic $t$. The rule can be taken optional for the raw observation filtration.
+\item Compatibility on a countable dense set $D\subset[0,T]$ containing $0,T$ suffices for an adapted weakly c\`adl\`ag process $Z$ such that for every $\calF$-stopping time $\tau\le T$ and $P\in\calA$,
+\[
+ Z_\tau=\Law_P(X\mid\calF_\tau)\qquad P\text{-almost surely}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), necessity follows by mixing at fixed time. Apply Theorem~\ref{main} to the compact pieces
+\[
+ \{\Law_P(X,(t,Y^t)):(P,t)\in\calK_m\times[0,T]\}.
+\]
+Joint continuity of stopping gives compactness. Two barycentres on one piece can be disintegrated first with respect to their time tags, by disintegrating the mixing distributions on $\calK_m\times[0,T]$. Conditional on the tag, the two laws of $(X,Y^t)$ belong to $H_m(t)$ for almost every tag under the meet of the time marginals. The posteriors given the tagged observation are then versions of the sectionwise posteriors by disintegration and a countable generating class. To see agreement on the joint overlap, disintegrate the meet of the tagged observation marginals. Its time marginal is dominated by both time marginals, and its conditional measures are absolutely continuous with respect to both corresponding conditional observation laws almost everywhere for that time marginal. This follows by taking the density of the meet relative to either marginal before conditioning. Compatibility follows, so Theorem~\ref{main} provides $k$. The process $(t,Y^t)$ is continuous and adapted, proving optionality.
+
+For (b), use Theorem~\ref{main} separately at each $r\in D$ to obtain $U_r=K_r(Y^r)$. Under any fixed $P$, the variables $U_r f$ form a bounded martingale on $D$ for bounded Borel $f$. For a countable convergence-determining family as above, the upcrossing inequality on increasing finite grids gives one-sided limits everywhere along $D$, almost surely. The measures themselves are almost surely relatively compact. Indeed, for this $P$ choose compact $C_j\subset\Ex$ with $P(X\notin C_j)\le 2^{-3j}$. The maximal inequality gives
+\[
+ P\big\{\sup_{r\in D}U_r(C_j^c)>2^{-j}\big\}\le 2^{-2j}.
+\]
+Borel--Cantelli and Prokhorov's theorem give relative compactness. Hence the one-sided weak limits exist, by uniqueness of subsequential limits.
+
+These conclusions hold off a \emph{single} terminal observation event null under every model. For clarity, the event of relative compactness is Borel by total boundedness in a complete compatible metric, tested on the countable sequence. Finite upcrossings and downcrossings for each rational interval and each test are also countable conditions and suffice for the asserted one-sided limits. The $P$-dependent compact sets only served to prove that this common good event has full measure.
+
+On that event set $Z_t=\lim_{D\ni r\downarrow t,\ r>t}U_r$ for $t<T$ and $Z_T=U_T$. On its complement take a constant probability path. The existence of both one-sided limits implies that the right-limit path is c\`adl\`ag. The process is adapted by construction. For fixed $t<T$, reverse martingale convergence along a decreasing sequence gives $Z_t f=\E_P[f(X)\mid\calF_t]$ for bounded continuous $f$. At $T$ the assertion holds directly. For a stopping time, round up on finite dyadic grids including $T$. If $A\in\calF_\tau$ it belongs to each rounded stopping-time sigma-field, so integration over $A$ and right continuity prove the same identity at $\tau$. A monotone class argument finishes the proof.
+\end{proof}
+
+If $X$ is itself a continuous path, pushing $Z_\tau$ forward by evaluation at $\tau$ gives the posterior of the current hidden state. This follows first for products of Borel functions of time and of the path and then by a monotone class argument. The filtration distinction in Theorem~\ref{dyn} matters. For instance, let $X$ be a fair sign and $Y_t=tX$. At zero the raw posterior is the fair law, whereas the right-limit posterior is a point mass.
+
+\section{What the tests require}
+
+\begin{example}[A conflict visible only after mixing]
+For $\Ex=\{0,1\}$ and $\Ey=[0,1]$ take all $\delta_0\otimes\delta_y$ together with $\delta_1\otimes\lambda$, where $\lambda$ is Lebesgue probability. This compact family passes the pair test on its original members. Mixing its zero-state models uniformly produces $\delta_0\otimes\lambda$. Proposition~\ref{gap} gives the sharp worst squared error $1/4$ for $f(x)=x$, attained by the constant $1/2$.
+\end{example}
+
+\begin{example}[Almost sure recovery need not be uniform]
+Take the compact family consisting of a law with $Y=0$ and $X$ a fair sign, and, for each $j\ge1$, the law with $X$ a fair sign and $Y=X/j$. There is a common filter, also on the closed convex hull. At $0$ use the fair law, and elsewhere return the sign of $Y$. For every continuous price $g$ for $\ind_{\{X=1\}}$, the squared errors along $j\to\infty$ tend to $(g(0)-1/2)^2+1/4$. Thus even the best continuous uniform approximation has squared error at least $1/4$.
+\end{example}
+
+\begin{example}[Closed convex experiments]
+By \cite[Corollary 5.5]{mpw}, on a locally compact second countable metrizable space there exist two closed convex sets $M_0,M_1$ of probability measures such that every cross pair is mutually singular but no set with the Baire property separates the families. Use the experiment
+\[
+ \{a\delta_0\otimes\mu_0+(1-a)\delta_1\otimes\mu_1:
+ 0\le a\le1,\ \mu_i\in M_i\}.
+\]
+It is convex and closed. Indeed, along a weakly convergent sequence the weights converge and each positive limiting slice can be normalized and passed to the limit. Any two joint laws are compatible, since the sum of their zero slices is singular to the sum of their one slices by convexity and cross singularity. A common Borel filter would separate $M_0$ from $M_1$ by the event where the posterior probability of zero exceeds $1/2$, a contradiction. Thus closedness alone cannot replace the exhaustion in Theorem~\ref{main}.
+\end{example}
+
+\begin{thebibliography}{9}
+\bibitem{cohen} S.~N. Cohen, \emph{Uncertainty and filtering of hidden Markov models in discrete time}, arXiv:1606.00229 (2016).
+\bibitem{survey} Formal Applied Math, \emph{Open problems in mathematical finance}, earlier MathFinLib survey, item D43, \url{https://github.com/formal-applied-math/mathfinlib/blob/main/docs/open-problems.md}.
+\bibitem{mpw} R.~D. Mauldin, D. Preiss and H. von Weizs\"acker, \emph{Orthogonal transition kernels}, Ann. Probab. \textbf{11} (1983), 970--988.
+\bibitem{ram} R.~V. Ramamoorthi, \emph{Sufficiency and pairwise sufficiency in standard Borel spaces II}, Osaka J. Math. \textbf{19} (1982), 577--586.
+\bibitem{sep} R.~V. Ramamoorthi, \emph{Sufficiency and the separation of strongly convex sets of probability measures}, Proc. Amer. Math. Soc. (1991), \href{https://doi.org/10.1090/S0002-9939-1991-1028047-X}{doi:10.1090/S0002-9939-1991-1028047-X}.
+\bibitem{sion} M. Sion, \emph{On general minimax theorems}, Pacific J. Math. \textbf{8} (1958), 171--176.
+\end{thebibliography}
+\end{document}
